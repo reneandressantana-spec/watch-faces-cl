@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+    <Metadata key="CLOCK_TYPE" value="ANALOG" />
+    <Metadata key="PREVIEW_TIME" value="10:08:32" />
+
+    <Scene backgroundColor="#ff000000">
+
+        <!-- Dial (your star-chart image) -->
+        <PartImage x="0" y="0" width="450" height="450">
+            <Variant mode="AMBIENT" target="alpha" value="90" />
+            <Image resource="dial" />
+        </PartImage>
+
+        <!-- Date: top pill -->
+        <PartText x="177" y="95" width="96" height="24">
+            <Text align="CENTER" ellipsis="FALSE">
+                <Font family="SYNC_TO_DEVICE" size="15" weight="BOLD" color="#ffffffff">
+                    <Template>%s %d %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /><Parameter expression="[MONTH_S]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Battery: right pill -->
+        <PartText x="311" y="213" width="64" height="24">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER" ellipsis="FALSE">
+                <Font family="SYNC_TO_DEVICE" size="15" weight="BOLD" color="#ffffffff">
+                    <Template>B %d<Parameter expression="[BATTERY_PERCENT]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Steps: bottom pill -->
+        <PartText x="177" y="331" width="96" height="24">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER" ellipsis="FALSE">
+                <Font family="SYNC_TO_DEVICE" size="15" weight="BOLD" color="#ffffffff">
+                    <Template>%d STEPS<Parameter expression="[STEP_COUNT]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Heart rate: left pill -->
+        <PartText x="75" y="213" width="64" height="24">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER" ellipsis="FALSE">
+                <Font family="SYNC_TO_DEVICE" size="15" weight="BOLD" color="#ffffffff">
+                    <Template>♥ %d<Parameter expression="[HEART_RATE]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Hands -->
+        <AnalogClock x="0" y="0" width="450" height="450">
+            <HourHand resource="hour_hand"
+                x="213" y="114.5" width="24" height="130"
+                pivotX="0.5" pivotY="0.85" />
+            <MinuteHand resource="minute_hand"
+                x="215" y="72" width="20" height="180"
+                pivotX="0.5" pivotY="0.85" />
+            <SecondHand resource="second_hand"
+                x="217" y="65" width="16" height="200"
+                pivotX="0.5" pivotY="0.8">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+            </SecondHand>
+        </AnalogClock>
+
+    </Scene>
+</WatchFace>
